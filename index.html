@@ -1,0 +1,188 @@
+<!--
+File: broken_seo_example.html
+Purpose: single-page example website intentionally built with many common SEO problems.
+Below the page HTML there is an annotated list of each SEO problem and a suggested fix.
+Do NOT copy/paste this into production — it's intentionally flawed so you can learn.
+-->
+
+<!doctype html>
+<html>
+<head>
+  <!-- ISSUE: Two title tags, and extremely long / keyword-stuffed title -->
+  <title>Buy Cheap Widgets Online Widgets Widgets Widgets Best Widgets Best Price Low Price Cheap Widgets</title>
+  <title>Duplicate Title Tag (bad)</title>
+
+  <!-- ISSUE: Missing meta description (or extremely short/irrelevant one) -->
+  <meta name="description" content="" />
+
+  <!-- ISSUE: Meta robots forbids indexing (makes site invisible to search engines) -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- ISSUE: No canonical tag (or canonical points to a different domain) -->
+  <link rel="canonical" href="https://othersite.example/product123" />
+
+  <!-- ISSUE: Inline large CSS and style attributes (bloats HTML & harms maintainability) -->
+  <style>
+    /* Large inline CSS — ok sometimes, but not when it's unminified and blocks rendering */
+    body { font-family: Arial; background: #fff; }
+    .hero { height: 600px; }
+  </style>
+
+  <!-- ISSUE: No structured data / schema.org markup present -->
+
+  <!-- ISSUE: No viewport meta for mobile friendliness -->
+
+  <!-- ISSUE: Page charset declared late (not optimal) -->
+  <meta charset="utf-8">
+
+  <!-- ISSUE: Loads a render-blocking external JS in the head -->
+  <script src="/scripts/heavy-analytics.js"></script>
+</head>
+<body>
+  <!-- ISSUE: Missing H1 — using H3 instead -->
+  <h3>Welcome to our amazing cheap widgets store</h3>
+
+  <!-- ISSUE: Keyword stuffing (repeating keywords unnaturally) -->
+  <p>We sell cheap widgets. Cheap widgets are the best widgets. Buy cheap widgets now! Cheap widgets cheap widgets cheap widgets.</p>
+
+  <!-- ISSUE: Images missing alt attributes (accessibility + image SEO problem) -->
+  <img src="images/widget1.jpg" />
+
+  <!-- ISSUE: Slow-loading image referenced without srcset, large image, and not optimized -->
+  <img src="images/huge-banner.jpg" alt="banner" style="width:2000px;height:800px" />
+
+  <!-- ISSUE: Duplicate content repeated on same page (thin pages that appear duplicated across site) -->
+  <section>
+    <h2>Product Highlights</h2>
+    <p>Cheap widgets offer great value. Cheap widgets are built to last. Cheap widgets will change your life. Cheap widgets offer great value. Cheap widgets are built to last. Cheap widgets will change your life.</p>
+  </section>
+
+  <!-- ISSUE: Links use ugly query-strings and session IDs, not human-readable URLs -->
+  <a href="/product.php?id=123&session=abcdef">Product link</a>
+
+  <!-- ISSUE: Missing internal links to important pages like About, Contact, Sitemap -->
+
+  <!-- ISSUE: CTA is an image inside a link with no descriptive anchor text -->
+  <a href="/checkout"><img src="images/buy-now.png" alt="" /></a>
+
+  <!-- ISSUE: Excessive inline JavaScript altering content (cloaky-like behaviour) -->
+  <script>
+    // manipulates DOM heavily and inserts content after load
+    document.addEventListener('DOMContentLoaded', function(){
+      var p = document.createElement('p');
+      p.innerText = 'Special offer: cheap widgets!';
+      document.body.appendChild(p);
+    });
+  </script>
+
+  <!-- ISSUE: No sitemap.xml, no robots.txt listed, no hreflang for internationalization -->
+
+  <!-- ISSUE: Missing social/open graph tags for link previews -->
+
+  <!-- ISSUE: No SSL/HTTPS references in code examples (links use relative, but canonical points elsewhere) -->
+
+  <!-- Footer with thin copyright-only content (thin content pages) -->
+  <footer>
+    <p>© 2025 Widgets</p>
+  </footer>
+
+</body>
+</html>
+
+<!--
+=========================
+ANNOTATED SEO ISSUES + SUGGESTED FIXES
+(Use these to teach / audit / fix the example site)
+=========================
+
+1) Duplicate & Keyword-stuffed <title> tags
+   - Problem: Two title tags confuse crawlers; extremely long and keyword-stuffed titles are truncated and can be treated as spammy.
+   - Fix: Use a single concise, unique title (<= 60 characters) that includes the primary keyword naturally.
+
+2) Missing/empty meta description
+   - Problem: Search engines may generate their own snippet; users see poor previews.
+   - Fix: Add a unique meta description (~120-155 chars) summarizing the page benefits and CTA.
+
+3) Meta robots: noindex, nofollow
+   - Problem: Prevents indexing — the site will not appear in search results.
+   - Fix: Remove noindex/nofollow (unless intentionally hiding a page). Use proper robots directives only for pages you truly want excluded.
+
+4) Incorrect canonical (points to other domain)
+   - Problem: Signals duplicate content and transfers ranking signals away.
+   - Fix: Set the canonical to the correct URL for the current page, or omit if canonicalization is handled server-side.
+
+5) Missing viewport meta and late charset declaration
+   - Problem: Hurts mobile rendering and can cause encoding issues.
+   - Fix: Add <meta charset="utf-8"> as the first meta tag in head and include <meta name="viewport" content="width=device-width, initial-scale=1">
+
+6) Render-blocking JS in head
+   - Problem: Slows page load and hurts Core Web Vitals.
+   - Fix: Move non-critical scripts to the end of body or load asynchronously/deferred. Inline critical CSS only if necessary and small.
+
+7) Missing H1 or incorrect heading structure
+   - Problem: H1 is a primary signal for topic; skipping it confuses semantic structure.
+   - Fix: Use a single meaningful H1 per page and structure subsequent headings hierarchically (H2, H3...).
+
+8) Keyword stuffing & duplicate content
+   - Problem: Thin, repetitive copy provides poor user value and may be penalized.
+   - Fix: Write original, helpful content focused on user intent; avoid repeating keywords unnaturally.
+
+9) Images missing alt attributes & not optimized
+   - Problem: Accessibility and image search ranking suffer; large images slow page.
+   - Fix: Provide descriptive alt text for all images, use responsive srcset, and serve compressed/modern formats (WebP/AVIF). Lazy-load offscreen images.
+
+10) Ugly query-string URLs
+    - Problem: Harder for users to read and share; may look like duplicate pages.
+    - Fix: Use human-readable, SEO-friendly URLs (/products/widget-123). Implement server-side URL rewriting if necessary.
+
+11) Missing internal linking and sitemap
+    - Problem: Important pages may be orphaned; index coverage suffers.
+    - Fix: Add internal links to key pages (About, Contact, Sitemap). Generate and submit sitemap.xml to search consoles.
+
+12) Empty anchor text / non-descriptive CTAs
+    - Problem: Anchor text is a ranking signal and accessibility issue.
+    - Fix: Use descriptive anchor text (e.g., <a href="/checkout">Buy Widget — Secure Checkout</a>) and ensure images inside links have alt text.
+
+13) Excessive DOM/JS manipulation & cloaking-like behavior
+    - Problem: Content only visible after heavy JS can be missed by crawlers and slow for users.
+    - Fix: Server-side render essential content or use progressive enhancement and hydrate client-side JS for interactivity.
+
+14) Missing structured data (schema)
+    - Problem: Lose rich result opportunities (product snippets, ratings, breadcrumbs).
+    - Fix: Add relevant schema.org JSON-LD (Product, BreadcrumbList, Organization, Website, etc.).
+
+15) No Open Graph / Twitter Card tags
+    - Problem: Poor social sharing previews.
+    - Fix: Add OG tags: og:title, og:description, og:image, og:url, and twitter:card.
+
+16) No HTTPS canonicalization / mixed content
+    - Problem: Mixed content or canonical pointing to non-HTTPS undermines site security/trust.
+    - Fix: Serve site over HTTPS, update canonical and internal links to https:// and use HSTS.
+
+17) Thin footer-only content pages
+    - Problem: Pages with only boilerplate content provide no user value and cannot rank.
+    - Fix: Expand pages with unique, helpful content. Use footer for navigation but not as the only content.
+
+18) No hreflang for multilingual sites
+    - Problem: Incorrect language/country targeting.
+    - Fix: Add hreflang tags pointing to language/country variants and ensure correct rel-alternate links.
+
+19) Missing robots.txt and sitemap discovery
+    - Problem: Search engines may not find the sitemap; crawlers may index unintended pages.
+    - Fix: Provide a robots.txt referencing sitemap location and ensure it permits crawling of intended pages.
+
+20) Performance & Core Web Vitals problems
+    - Problem: Large images, render-blocking resources, and unoptimized scripts hurt ranking.
+    - Fix: Optimize images, lazy-load, use resource hints (preload), compress/minify assets, use CDN, and audit with Lighthouse / PageSpeed Insights.
+
+
+--- Suggested remediation plan (high-level):
+A) Fix indexing & meta tags first (remove noindex, set correct title/meta description, canonical).
+B) Add mobile meta viewport and fix heading structure (H1, H2...).
+C) Optimize images and defer non-critical JS to improve load speed.
+D) Add descriptive alt text, internal links, sitemap.xml, and robots.txt.
+E) Implement structured data (JSON-LD) for products and organization.
+F) Replace keyword-stuffed/duplicate copy with unique, helpful content targeted to user intent.
+G) Monitor with Google Search Console, Lighthouse, and run periodic crawl audits.
+
+-- End of annotated report -->
